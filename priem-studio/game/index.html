@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Приём Студия</title>
+<link rel="canonical" href="https://dr-solomka.ru/game/">
+<style>body{margin:12vh auto;padding:0 6vw;max-width:36em;font:1.1rem/1.55 system-ui;background:#f3faf9;color:#12343b}a{color:#00665a}</style>
+<h1>Приём Студия</h1>
+<p><a href="https://dr-solomka.ru/game/">Начать приём без регистрации</a></p>
+<script>
+const next = new URL('https://dr-solomka.ru/game/');
+const params = new URLSearchParams(location.search);
+const patient = Number(params.get('patient'));
+if (Number.isInteger(patient) && patient >= 1 && patient <= 286) next.searchParams.set('patient', String(patient));
+const mode = params.get('service');
+if (['demo', 'openrouter', 'deepseek'].includes(mode)) next.searchParams.set('service', mode);
+for (const flag of ['demo', 'history']) if (params.has(flag)) next.searchParams.set(flag, '1');
+location.replace(next.href);
+</script>
+</html>
